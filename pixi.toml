@@ -28,6 +28,11 @@ configure_test = "cmake -G Ninja -S . -B .build -DBUILD_TESTS=ON -DCMAKE_BUILD_T
 build_test = { depends-on = ["configure_test", "build_ninja"] }
 test = { cmd = ".build/tests/test_splinart", depends-on = ["build_test"] }
 
+[feature.lint.dependencies]
+pre-commit = ">=4.7.0,<5"
+cppcheck = ">=2.22.0,<3"
+
 [environments]
 default = { solve-group = "default" }
 test = { features = ["test"], solve-group = "default" }
+lint = { features = ["lint"], solve-group = "default" }
