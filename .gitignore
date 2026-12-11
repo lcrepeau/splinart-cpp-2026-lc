@@ -4,3 +4,6 @@
 .build/
 cercle.png
 cppcheck_err.txt
+doc/build/
+doc/make.bat
+doc/xml/
