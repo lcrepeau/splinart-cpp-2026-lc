@@ -1,0 +1,4 @@
+# One run at a time per branch: a new push cancels the previous run of the same branch
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
