@@ -3,8 +3,6 @@ name: "Run Documentations"
 
 on:
     pull_request:
-      paths-ignore:
-      - 'doc/**'
 
 concurrency:
     group: pages-${{ github.ref }}
@@ -12,6 +10,7 @@ concurrency:
 
 jobs:
     build:
+      if: github.repository == 'lcrepeau/splinart-cpp-2026-lc' && github.ref == 'refs/heads/main'
 # Specify runner +  build & upload the static files as an artifact
       runs-on: ubuntu-latest
       steps:
