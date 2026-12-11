@@ -2,13 +2,7 @@
 name: "Run Documentations"
 
 on:
-    push:
-      branches:
-        - master
     pull_request:
-        branches:
-          - main
-    workflow_dispatch:
 
 concurrency:
     group: pages-${{ github.ref }}
