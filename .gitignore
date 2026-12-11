@@ -3,3 +3,4 @@
 !.pixi/config.toml
 .build/
 cercle.png
+cppcheck_err.txt
