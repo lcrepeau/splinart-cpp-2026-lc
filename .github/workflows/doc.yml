@@ -3,6 +3,8 @@ name: "Run Documentations"
 
 on:
     pull_request:
+      paths-ignore:
+      - 'doc/**'
 
 concurrency:
     group: pages-${{ github.ref }}
