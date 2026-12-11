@@ -1,4 +1,40 @@
 # One run at a time per branch: a new push cancels the previous run of the same branch
+name: "Run Documentations"
+
+on:
+    pull_request:
+
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+    group: pages-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+# Specify runner +  build & upload the static files as an artifact
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v7
+
+        - uses: prefix-dev/setup-pixi@v0.11.3
+          with:
+              pixi-version: v0.84.1
+              environments: test
+              cache: true
+
+        - name: Run doc
+          run: pixi run -e doc doc
+
+    deploy:
+      runs-on: ubuntu-latest
+      needs: build
+      permissions:
+        contents: read
+        pages: write
+        id-token: write
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+      steps:
+        - name: Deploy to GitHub Pages
+          id: deployment
+          uses: actions/deploy-pages@v5
