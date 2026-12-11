@@ -1,6 +1,6 @@
 # Welcome to splinart's documentation!
 
-# User manual
+# User manual LOO
 
 ```{toctree}
 spline
